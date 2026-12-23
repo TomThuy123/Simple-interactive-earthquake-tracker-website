@@ -1,0 +1,12 @@
+.sidebar {
+    background-color: lightblue;
+    
+    top: 0px;
+    bottom: 0px;
+    left: 0px;
+    width: clamp(260px, 24vw, 400px);
+
+    display: flex;
+
+    position: fixed;
+}

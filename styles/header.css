@@ -1,0 +1,23 @@
+.header-title-container {
+    background-color: lightcoral;
+    
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    right: 0px;
+    height: 55px; 
+    
+    z-index: 2;
+}
+
+.header-info-container{
+    background-color: lightgreen;
+
+    position: fixed;
+    top: 55px;
+    left: 0px;
+    right: 0px;
+    height: 115px;
+
+    z-index: 2;
+}

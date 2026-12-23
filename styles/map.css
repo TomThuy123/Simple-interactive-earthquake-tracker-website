@@ -1,0 +1,10 @@
+.map-container {
+    position: fixed;
+    top: 170px;                           /* below both headers */
+    left: clamp(260px, 24vw, 400px);      /* where the sidebar ends */
+    right: 0px;
+    bottom: 0px;
+
+    background-color: #232227;
+}
+
