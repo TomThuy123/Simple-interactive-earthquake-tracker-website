@@ -50,5 +50,148 @@
 
     border-style: solid;
 
+    display: flex;
+    flex-direction: row;
+
     z-index: 3;
+}
+
+/* Left Header */
+
+.header-info-left-container {
+    
+    flex: 0 0 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-info-magnitude {
+    height: 60%;
+
+    color: white;
+    font-size: 48px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    
+
+    border-color: rgb(35, 35, 39);
+    border-style: solid;
+    border-width: 0px;
+    border-right-width: 1.5px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+/* Middle Header */
+
+.header-info-middle-container {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-info-name-container {
+    height: 100%;
+    flex: 1;
+    min-width: 0;
+
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    padding-left: 24px;
+
+    border-color: rgb(35, 35, 39);
+    border-style: solid;
+    border-width: 0px;
+    border-left-width: 0px;
+}
+
+.header-info-name-text {
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.header-info-stat-container {
+    height: 60%;  
+    flex-shrink: 0;
+
+    display: flex;
+    flex-direction: row;
+    gap: 55px;
+
+    padding-left: 30px;
+    padding-right: 30px;
+
+    border-color: rgb(35, 35, 39);
+    border-style: solid;
+    border-width: 0px;
+    border-left-width: 1.5px;
+    border-right-width: 1.5px;
+}
+
+.info-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+
+    padding-bottom: 8px;
+    padding-top: 8px;
+
+    gap: 6px;
+
+    color: white;
+}
+
+
+.info-stat-label {
+    font-size: 12px;
+    color: #9A99A3;
+}
+
+/* Right Header */
+.header-info-right-container {
+    flex: 0 0 250px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-more-details {
+
+
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 14px;
+    font-weight: 700;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+
+    transition: 
+        color 0.2s;
+
+    cursor: pointer;
+}
+
+.header-more-details:hover {
+    color: rgba(255, 255, 255, 1);
 }
