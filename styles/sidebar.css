@@ -1,7 +1,12 @@
 .sidebar {
-    background-color: lightblue;
+    background-color: rgb(24, 23, 27);
+
+    border-style: solid;
+    border-color: white;
+    border-width: 0px;
+    border-right-width: 1px;
     
-    top: 0px;
+    top: 170px;
     bottom: 0px;
     left: 0px;
     width: clamp(260px, 24vw, 400px);
@@ -9,4 +14,7 @@
     display: flex;
 
     position: fixed;
+
+    z-index: 2;
+    
 }

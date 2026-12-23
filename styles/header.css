@@ -1,17 +1,46 @@
+/* Header title */
 .header-title-container {
-    background-color: lightcoral;
+    background-color: rgb(35, 35, 39); 
+
+    border-color: rgba(255, 255, 255, 0.1);
+    border-width: 0px;
+    border-bottom-width: 1px;
+    border-style: solid;
     
     position: fixed;
     top: 0px;
     left: 0px;
     right: 0px;
     height: 55px; 
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     
-    z-index: 2;
+    z-index: 4;
 }
 
+.header-title-text {
+    color: white;
+    font-family: 'JetBrains Mono', monospace; 
+    font-weight: 700;
+    font-size: 20px;
+
+    padding-left: 10px;
+}
+
+/* Header Info */
+
 .header-info-container{
-    background-color: lightgreen;
+    background-color: rgb(26, 25, 30);   
+    /* background-color: rgb(29, 28, 33);   */                       
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    /* border-bottom: 1px solid rgba(255, 255, 255, 0.701); */
+    border-width: 0px;
+    border-bottom-width: 1px;
+
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);          
 
     position: fixed;
     top: 55px;
@@ -19,5 +48,7 @@
     right: 0px;
     height: 115px;
 
-    z-index: 2;
+    border-style: solid;
+
+    z-index: 3;
 }
