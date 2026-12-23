@@ -2,7 +2,7 @@
     background-color: rgb(24, 23, 27);
 
     border-style: solid;
-    border-color: white;
+    border-color: rgb(110, 110, 110);
     border-width: 0px;
     border-right-width: 1px;
     
@@ -12,9 +12,51 @@
     width: clamp(260px, 24vw, 400px);
 
     display: flex;
+    flex-direction: column;
+    align-items: center;
 
     position: fixed;
+    overflow-y: auto;
 
     z-index: 2;
+
     
+}
+
+.earthquake-list-container {
+    width: 100%;
+
+    margin-top: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.earthquake-card {
+    background-color: rgb(30, 30, 34); 
+
+    width: 90%;  
+    height: 65px;
+
+    color: white;
+
+    border-radius: 6px;
+    border-color: rgba(255, 255, 255, 0.15);
+    border-style: solid;
+    border-width: 1px;
+
+    margin-bottom: 17px;
+
+    cursor: pointer;
+
+    transition: 
+        background-color 0.2s,
+        border-color 0.2s;
+}
+
+.earthquake-card:hover {
+    background-color: rgb(44, 43, 49);
+    border-color: rgba(255, 255, 255, 0.3);
 }
