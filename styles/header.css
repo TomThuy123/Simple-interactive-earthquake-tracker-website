@@ -195,3 +195,17 @@
 .header-more-details:hover {
     color: rgba(255, 255, 255, 1);
 }
+
+@media (max-width: 900px) {
+    .header-info-left-container {
+        flex-basis: 110px;
+    }
+
+    .header-info-right-container {
+        flex-basis: 140px;
+    }
+
+    .header-info-stat-container {
+        gap: 20px;
+    }
+}

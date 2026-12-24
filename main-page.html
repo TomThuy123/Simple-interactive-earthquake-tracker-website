@@ -32,7 +32,9 @@
                 </div>
                 <div class = "header-info-middle-container"> 
                     <div class = "header-info-name-container"> 
-                        152 km WSW of Santa Genoveva de Docordó, Colombia 
+                        <div class="header-info-name-text">
+                            152 km WSW of Santa Genoveva de Docordó, Colombia
+                        </div>
                     </div>
                     <div class = "header-info-stat-container"> 
                         <div class="info-stat">
@@ -57,6 +59,41 @@
             </div>
         </div>
         <div class = "sidebar">
+            <div class = "sidebar-list-detail">
+                <div class = "list-detail-upper-section"> 
+                    <div class = "earthquake-list-date-title"> 
+                        USGS Magnitude 2.5+ Earthquakes, Past Day
+                    </div>
+                </div>
+                <div class = "list-detail-middle-section"> 
+                    <div class = "earthquake-list-quantity"> 
+                        Showing 42 earthquakes
+                    </div>
+                </div>
+                <div class = "list-detail-lower-section"> 
+                    <div class="list-control">
+                        <label  class = "list-control-title" for="sort-select">
+                            <div class = "list-sort-icon"></div>
+                            Sort
+                        </label>
+                        <select class="list-control-select" id="sort-select">
+                            <option value="newest">Newest</option>
+                            <option value="strongest">Strongest</option>
+                        </select>
+                    </div>
+                    <div class="list-control">
+                        <label  class = "list-control-title" for="time-select">
+                            <div class = "list-clock-icon"></div>
+                            Time
+                        </label>
+                        <select class="list-control-select" id="time-select">
+                            <option value="newest">1 day ago</option>
+                            <option value="strongest">1 week ago</option>
+                            <option value="strongest">1 month ago</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
             <div class = "earthquake-list-container"> 
                 <div class = "earthquake-card"> 
                     <div class = "earthquake-card-left-section"> 

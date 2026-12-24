@@ -24,6 +24,155 @@
     scrollbar-color: rgb(70, 70, 75) transparent;
 }
 
+/* Earthquake list details */
+.sidebar-list-detail {
+    width: 100%;
+    flex: 0 0 171px;
+
+    margin-top: 14px;
+
+    display: flex;
+    flex-direction: column;
+    
+}
+
+/* Upper */
+
+.list-detail-upper-section {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 2.5;
+}
+
+.earthquake-list-date-title {
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 16px;
+
+    padding-left: 20px;
+}
+
+/* Middle */
+
+.list-detail-middle-section {
+
+    display: flex;
+    flex-direction: column;
+    flex: 0.5;
+
+}
+
+.earthquake-list-quantity {
+    color: #9A99A3;
+
+    display: flex;
+    flex-direction: column;
+
+    font-size: 12.5px;
+    padding-left: 20px;
+}
+
+/* Lower */
+
+.list-detail-lower-section {
+
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 14px;
+
+    padding-left: 20px;
+    padding-bottom: 2px;
+
+    flex: 3;
+}
+
+.list-control {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    gap: 4px;
+}
+
+.list-control-title {
+    font-size: 12.5px;
+    font-weight: 400;
+    color: white;
+
+    display: flex;
+    flex-direction: row;
+}
+
+.list-control-select {
+    height: 34px;
+    width: 100%;
+
+    background-color: rgb(30, 30, 34);
+
+    border-style: solid;
+    border-width: 1px;
+    border-radius: 3px;
+    border-color: rgba(255, 255, 255, 0.15);
+
+    color: white;
+    font-family: 'JetBrains Mono', monospace; ;
+
+    color-scheme: dark;
+    cursor: pointer;
+
+    transition: 
+        background-color 0.2s,
+        border-color 0.2s;
+}
+
+.list-control-select:hover {
+    background-color: rgb(41, 40, 46);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.list-control-select:focus {
+    outline: none;
+}
+
+.list-sort-icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    background-color: #9A99A3;
+
+    mask-image: url("../images/funnel.svg");
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    mask-position: center;
+
+    margin-right: 5px;
+}
+
+.list-clock-icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    background-color: #9A99A3;
+
+    mask-image: url("../images/clock-solid.svg");
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    mask-position: center;
+
+    margin-right: 5px;
+}
+
+/* Earthquake list container */
+
 .earthquake-list-container {
     width: 100%;
 
@@ -65,7 +214,7 @@
 }
 
 .earthquake-card:hover {
-    background-color: rgb(44, 43, 49);
+    background-color: rgb(41, 40, 46);
     border-color: rgba(255, 255, 255, 0.3);
 }
 
