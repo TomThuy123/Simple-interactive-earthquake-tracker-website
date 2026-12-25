@@ -37,7 +37,9 @@ class DotLayer extends L.GridLayer {
             // HTML Setup
             const circle = document.createElement('div');
             circle.classList.add('earthquake-dot');
-            circle.dataset.id = earthquakeData.id
+            circle.dataset.id = earthquakeData.id;
+            circle.dataset.lat = latitude;
+            circle.dataset.long = longitude;
 
             // Pre-setup
             if(earthquakeData.id === selectedId) circle.classList.add('earthquake-dot-selected');
@@ -120,7 +122,13 @@ export function glowCircle(earthquakeId){
     selectedId = earthquakeId;
     document.querySelectorAll('.earthquake-dot').forEach((dot) => {
         dot.classList.toggle('earthquake-dot-selected', dot.dataset.id === earthquakeId);
+        map.flyTo([dot.dataset.lat, dot.dataset.long])
     })
+
+    // Zoom into dot
+    const earthquake = earthquakes.find((earthquakeData) => { return earthquakeData.id === earthquakeId });
+    const [longitude, latitude] = earthquake.geometry.coordinates;
+    map.flyTo([latitude, longitude], 4);
 }
 
 export function renderEarthquakePoints(earthquakeCollection, timeOption){
