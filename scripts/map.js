@@ -15,6 +15,7 @@ L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_D
 }).addTo(map);
 
 // Earthquake dots
+let selectedId = null;
 let earthquakes = [];
 
 class DotLayer extends L.GridLayer {
@@ -37,15 +38,15 @@ class DotLayer extends L.GridLayer {
             const circle = document.createElement('div');
             circle.classList.add('earthquake-dot');
             circle.dataset.id = earthquakeData.id
+
+            // Pre-setup
+            if(earthquakeData.id === selectedId) circle.classList.add('earthquake-dot-selected');
             
             // Positioning
             circle.style.position = 'absolute';
             circle.style.left = x + 'px';
             circle.style.top = y + 'px';
             circle.style.transform = 'translate(-50%, -50%)';
-
-            circle.style.width = '11px';
-            circle.style.height = '11px';
 
             circle.style['border-style'] = 'solid';
             circle.style['border-radius'] = '100%';
@@ -76,7 +77,7 @@ class DotLayer extends L.GridLayer {
             // Other design
             circle.style.cursor = 'pointer';
             circle.style['pointer-events'] = 'auto';
-            
+
             // Clicking
             let startX, startY;
 
@@ -106,15 +107,27 @@ const mapGroup = L.layerGroup();
 mapGroup.addTo(map);
 
 function clearEarthquakePoints(){
+    document.querySelector('.earthquake-dot-selected')?.classList.remove('earthquake-dot-selected');
     mapGroup.clearLayers();
 }
 
 function clickCircle(circleElement){
+    selectedId = circleElement.dataset.id;
+    document.querySelector('.earthquake-dot-selected')?.classList.remove('earthquake-dot-selected');
+    circleElement.classList.add('earthquake-dot-selected');
     renderHeaderInfo(earthquakes, circleElement.dataset.id);
+}
+
+export function cardCircle(earthquakeId){
+    selectedId = earthquakeId;
+    document.querySelector('.earthquake-dot-selected')?.classList.remove('earthquake-dot-selected');
+    const circleElement = document.querySelector(`.earthquake-dot[data-id="${earthquakeId}"]`);
+    circleElement?.classList.add('earthquake-dot-selected');
 }
 
 export function renderEarthquakePoints(earthquakeCollection, timeOption){
     earthquakes = earthquakeCollection.features;
-    dotLayer.redraw();   
+    selectedId = null;
+    dotLayer.redraw();
     clearEarthquakePoints();
 }

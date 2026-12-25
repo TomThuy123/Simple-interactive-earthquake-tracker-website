@@ -8,3 +8,20 @@
     background-color: #232227;
 }
 
+.earthquake-dot {
+    width: 11px;
+    height: 11px;
+    transition: 
+        width 0.2s,
+        height 0.2s,
+        box-shadow 0.15s;
+}
+
+.earthquake-dot:hover {
+    width: 15px;
+    height: 15px;
+}
+
+.earthquake-dot-selected {
+    box-shadow: 0 0 10px 4px white !important;
+}
