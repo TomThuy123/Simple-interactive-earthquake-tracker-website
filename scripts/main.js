@@ -13,17 +13,23 @@ const feltHTML = document.querySelector('.js-info-stat-felt');
 const moreDetailsLink = document.querySelector('.header-more-details');
 const listContainer = document.querySelector('.earthquake-list-container');
 const timeControlButton = document.querySelector('.js-select-time');
+const sortControlButton = document.querySelector('.js-select-sort');
+const listTitle = document.querySelector('.earthquake-list-date-title');
+const listQuantity = document.querySelector('.earthquake-list-quantity');
 
 // Rendering earthquake list
 async function renderEarthquakeList(){
-    const timeOption = timeControlButton.value
+    const timeOption = timeControlButton.value;
+    const sortOption = sortControlButton.value;
+    //listContainer.innerHTML = '';
     const earthquakeCollection = await loadEarthquakes(timeOption);
-    console.log(earthquakeCollection);
     let newListContainerHTML = '';
+    const orderCard = [];
     // Generate cards
     earthquakeCollection.features.forEach((earthquakeData, index) => {
         const magnitude = earthquakeData.properties.mag.toFixed(1);
         const placeName = earthquakeData.properties.place;
+        const timeAgoNum = earthquakeData.properties.time;
         const timeAgo = dayjs(earthquakeData.properties.time).fromNow();
         const depth = (earthquakeData.geometry.coordinates[2]).toFixed(1);
         const earthquakeId = earthquakeData.id;
@@ -40,9 +46,28 @@ async function renderEarthquakeList(){
                 </div>
             </div>
         `
-        newListContainerHTML += html;
+        orderCard.push([timeAgoNum, magnitude, html]);
     })
+    if(sortOption === 'newest'){
+        orderCard.sort((a,b) => b[0]-a[0]);
+    }
+    else if(sortOption === 'oldest'){
+        orderCard.sort((a,b) => a[0]-b[0]);
+    }
+    else if(sortOption === 'strongest'){
+        orderCard.sort((a,b) => b[1]-a[1]);
+    }
+    else if(sortOption === 'weakest'){
+        orderCard.sort((a,b) => a[1]-b[1]);
+    }
 
+    // Changing title
+    const timeWord = timeOption.charAt(0).toUpperCase() + timeOption.slice(1);
+    listTitle.textContent = `USGS Magnitude 2.5+ Earthquakes, Past ${timeWord}`;
+    listQuantity.textContent = `Showing ${orderCard.length} earthquakes`;
+    
+    // Adding cards
+    orderCard.forEach((info) => newListContainerHTML += info[2])
     listContainer.innerHTML = newListContainerHTML;
 
     assignCardFunctionality(earthquakeCollection)
@@ -53,14 +78,12 @@ function assignCardFunctionality(earthquakeCollection){
     document.querySelectorAll('.js-earthquake-card').forEach((earthquakeCard, index) => {
         const earthquakeId = earthquakeCard.dataset.earthquakeId;
         earthquakeCard.addEventListener('click', (event) => {
-            console.log(earthquakeId)
             // Finding matching earthquakeData
             let matchingEarthquakeData = undefined;
             earthquakeCollection.features.forEach((earthquakeData) => {
                 const currEarthquakeId = earthquakeData.id;
                 if(earthquakeId == currEarthquakeId)matchingEarthquakeData = earthquakeData;
             })
-            console.log(matchingEarthquakeData);
             // Matching data
             const magnitude = matchingEarthquakeData.properties.mag.toFixed(1);
             const placeName = matchingEarthquakeData.properties.place;
@@ -95,3 +118,16 @@ timeControlButton.addEventListener('change', (event) => {
     moreDetailsLink.classList.remove('header-more-details-active');
     moreDetailsLink.textContent = ""
 })
+
+sortControlButton.addEventListener('change', (event) => {
+    renderEarthquakeList();
+    magnitudeHTML.textContent = '-';
+    placeNameHTML.textContent = 'Please select an earthquake';
+    timeAgoHTML.textContent = '-';
+    depthHTML.textContent = '-'; 
+    feltHTML.textContent = '-';
+    moreDetailsLink.href = "";
+    moreDetailsLink.classList.remove('header-more-details-active');
+    moreDetailsLink.textContent = ""
+})
+
