@@ -42,11 +42,11 @@ class DotLayer extends L.GridLayer {
 
             let outlineColor;
             let insideColor;
-            if(mag < 4){
+            if(mag < 4.5){
                 outlineColor = 	'rgb(74, 201, 126)';
                 insideColor = 'rgba(74, 201, 126, 0.35)';
             }
-            else if(mag >= 4 && mag < 5){
+            else if(mag >= 4.5 && mag < 5){
                 outlineColor = 	'rgb(242, 201, 76)';
                 insideColor = 'rgba(242, 201, 76, 0.35)';
             }
@@ -62,6 +62,8 @@ class DotLayer extends L.GridLayer {
             circle.style['border-color'] = `${outlineColor}`;
             circle.style['box-shadow'] = `0 0 8px 1px ${outlineColor}`;
             divCanvas.append(circle);
+
+            
         });
 
         return divCanvas;
@@ -78,12 +80,8 @@ function clearEarthquakePoints(){
     mapGroup.clearLayers();
 }
 
-export function renderEarthquakePoints(earthquakeCollection){
+export function renderEarthquakePoints(earthquakeCollection, timeOption){
     earthquakes = earthquakeCollection.features;
     dotLayer.redraw();   
     clearEarthquakePoints();
-    earthquakeCollection.features.forEach((earthquakeData, index) => {
-        const latitude = earthquakeData.geometry.coordinates[1];
-        const longitude = earthquakeData.geometry.coordinates[0];
-    })
 }

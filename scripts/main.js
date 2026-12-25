@@ -63,8 +63,9 @@ async function renderEarthquakeList(){
     }
 
     // Changing title
+    const magWord = (timeOption === 'month') ? '4.0' : '2.5';
     const timeWord = timeOption.charAt(0).toUpperCase() + timeOption.slice(1);
-    listTitle.textContent = `USGS Magnitude 2.5+ Earthquakes, Past ${timeWord}`;
+    listTitle.textContent = `USGS Magnitude ${magWord}+ Earthquakes, Past ${timeWord}`;
     listQuantity.textContent = `Showing ${orderCard.length} earthquakes`;
     
     // Adding cards
@@ -72,7 +73,7 @@ async function renderEarthquakeList(){
     listContainer.innerHTML = newListContainerHTML;
 
     // Rendering map points
-    renderEarthquakePoints(earthquakeCollection);
+    renderEarthquakePoints(earthquakeCollection, timeOption);
     assignCardFunctionality(earthquakeCollection)
 }
 
