@@ -1,3 +1,7 @@
+// Modules
+import { renderHeaderInfo } from './main.js'
+
+// Map setup
 const map = L.map('map', {
     minZoom: 2,
     maxBounds: [[-85, -Infinity], [85, Infinity]],
@@ -10,6 +14,7 @@ L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_D
     keepBuffer: 8,
 }).addTo(map);
 
+// Earthquake dots
 let earthquakes = [];
 
 class DotLayer extends L.GridLayer {
@@ -17,18 +22,23 @@ class DotLayer extends L.GridLayer {
         const divCanvas = document.createElement('div');
 
         earthquakes.forEach((earthquakeData) => {
+            // Data info
             const latitude = earthquakeData.geometry.coordinates[1];
             const longitude = earthquakeData.geometry.coordinates[0];
             const mag = earthquakeData.properties.mag
 
+            // Position Info
             const spot = map.project([latitude, longitude], square.z);
             const x = spot.x - square.x * 256;
             const y = spot.y - square.y * 256;
             if(x < 0 || x >= 256 || y < 0 || y >= 256) return;
+
+            // HTML Setup
             const circle = document.createElement('div');
             circle.classList.add('earthquake-dot');
             circle.dataset.id = earthquakeData.id
             
+            // Positioning
             circle.style.position = 'absolute';
             circle.style.left = x + 'px';
             circle.style.top = y + 'px';
@@ -40,6 +50,7 @@ class DotLayer extends L.GridLayer {
             circle.style['border-style'] = 'solid';
             circle.style['border-radius'] = '100%';
 
+            // Color design
             let outlineColor;
             let insideColor;
             if(mag < 4.5){
@@ -61,9 +72,27 @@ class DotLayer extends L.GridLayer {
             circle.style['background-color'] = `${insideColor}`;
             circle.style['border-color'] = `${outlineColor}`;
             circle.style['box-shadow'] = `0 0 8px 1px ${outlineColor}`;
-            divCanvas.append(circle);
 
+            // Other design
+            circle.style.cursor = 'pointer';
+            circle.style['pointer-events'] = 'auto';
             
+            // Clicking
+            let startX, startY;
+
+            circle.addEventListener('mousedown', (event) => {
+                startX = event.clientX;
+                startY = event.clientY;
+            });
+
+            circle.addEventListener('click', (event) => {
+                const moved = Math.hypot(event.clientX - startX, event.clientY - startY);
+                if(moved > 5) return;
+                clickCircle(circle);
+            });
+
+            // Adding visually
+            divCanvas.append(circle);
         });
 
         return divCanvas;
@@ -78,6 +107,10 @@ mapGroup.addTo(map);
 
 function clearEarthquakePoints(){
     mapGroup.clearLayers();
+}
+
+function clickCircle(circleElement){
+    renderHeaderInfo(earthquakes, circleElement.dataset.id);
 }
 
 export function renderEarthquakePoints(earthquakeCollection, timeOption){

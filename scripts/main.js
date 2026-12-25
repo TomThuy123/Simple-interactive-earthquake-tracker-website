@@ -29,7 +29,7 @@ async function renderEarthquakeList(){
     // Generate cards
     earthquakeCollection.features.forEach((earthquakeData, index) => {
         const magnitude = earthquakeData.properties.mag.toFixed(1);
-        const placeName = earthquakeData.properties.place;
+        const placeName = earthquakeData.properties.place ?? 'Unknown location';
         const timeAgoNum = earthquakeData.properties.time;
         const timeAgo = dayjs(earthquakeData.properties.time).fromNow();
         const depth = (earthquakeData.geometry.coordinates[2]).toFixed(1);
@@ -82,56 +82,57 @@ function assignCardFunctionality(earthquakeCollection){
     document.querySelectorAll('.js-earthquake-card').forEach((earthquakeCard, index) => {
         const earthquakeId = earthquakeCard.dataset.earthquakeId;
         earthquakeCard.addEventListener('click', (event) => {
-            // Finding matching earthquakeData
-            let matchingEarthquakeData = undefined;
-            earthquakeCollection.features.forEach((earthquakeData) => {
-                const currEarthquakeId = earthquakeData.id;
-                if(earthquakeId == currEarthquakeId)matchingEarthquakeData = earthquakeData;
-            })
-            // Matching data
-            const magnitude = matchingEarthquakeData.properties.mag.toFixed(1);
-            const placeName = matchingEarthquakeData.properties.place;
-            const timeAgo = dayjs(matchingEarthquakeData.properties.time).fromNow();
-            const depth = (matchingEarthquakeData.geometry.coordinates[2]).toFixed(1);
-            // Updating header info
-            magnitudeHTML.textContent = magnitude;
-            placeNameHTML.textContent = placeName;
-            timeAgoHTML.textContent = timeAgo;
-            depthHTML.textContent = `${depth} km`; 
-            feltHTML.textContent = matchingEarthquakeData.properties.felt ?? '-';
-            // More detail link
-            moreDetailsLink.href = matchingEarthquakeData.properties.url;
-            moreDetailsLink.classList.add('header-more-details-active');
-            moreDetailsLink.textContent = "More details..."
+            renderHeaderInfo(earthquakeCollection.features, earthquakeId)
         })
     })
 }
 
 renderEarthquakeList();
 
+// Header functions
+
+export function renderHeaderInfo(earthquakes, earthquakeId){
+    // Finding matching earthquakeData
+    let matchingEarthquakeData = undefined;
+    earthquakes.forEach((earthquakeData) => {
+        const currEarthquakeId = earthquakeData.id;
+        if(earthquakeId == currEarthquakeId)matchingEarthquakeData = earthquakeData;
+    })
+    // Matching data
+    const magnitude = matchingEarthquakeData.properties.mag.toFixed(1);
+    const placeName = matchingEarthquakeData.properties.place ?? 'Unknown location';
+    const timeAgo = dayjs(matchingEarthquakeData.properties.time).fromNow();
+    const depth = (matchingEarthquakeData.geometry.coordinates[2]).toFixed(1);
+    // Updating header info
+    magnitudeHTML.textContent = magnitude;
+    placeNameHTML.textContent = placeName;
+    timeAgoHTML.textContent = timeAgo;
+    depthHTML.textContent = `${depth} km`; 
+    feltHTML.textContent = matchingEarthquakeData.properties.felt ?? '-';
+    // More detail link
+    moreDetailsLink.href = matchingEarthquakeData.properties.url;
+    moreDetailsLink.classList.add('header-more-details-active');
+    moreDetailsLink.textContent = "More details..."
+}
+
+function resetHeader(){
+    renderEarthquakeList();
+    magnitudeHTML.textContent = '-';
+    placeNameHTML.textContent = 'Please select an earthquake';
+    timeAgoHTML.textContent = '-';
+    depthHTML.textContent = '-'; 
+    feltHTML.textContent = '-';
+    moreDetailsLink.href = "";
+    moreDetailsLink.classList.remove('header-more-details-active');
+    moreDetailsLink.textContent = ""
+}
 
 // Control buttons
 timeControlButton.addEventListener('change', (event) => {
-    renderEarthquakeList();
-    magnitudeHTML.textContent = '-';
-    placeNameHTML.textContent = 'Please select an earthquake';
-    timeAgoHTML.textContent = '-';
-    depthHTML.textContent = '-'; 
-    feltHTML.textContent = '-';
-    moreDetailsLink.href = "";
-    moreDetailsLink.classList.remove('header-more-details-active');
-    moreDetailsLink.textContent = ""
+    resetHeader();
 })
 
 sortControlButton.addEventListener('change', (event) => {
-    renderEarthquakeList();
-    magnitudeHTML.textContent = '-';
-    placeNameHTML.textContent = 'Please select an earthquake';
-    timeAgoHTML.textContent = '-';
-    depthHTML.textContent = '-'; 
-    feltHTML.textContent = '-';
-    moreDetailsLink.href = "";
-    moreDetailsLink.classList.remove('header-more-details-active');
-    moreDetailsLink.textContent = ""
+    resetHeader();
 })
 
