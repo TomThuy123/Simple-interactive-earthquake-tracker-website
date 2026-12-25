@@ -127,7 +127,8 @@ export function glowCircle(earthquakeId){
     // Zoom into dot
     const earthquake = earthquakes.find((earthquakeData) => { return earthquakeData.id === earthquakeId });
     const [longitude, latitude] = earthquake.geometry.coordinates;
-    map.flyTo([latitude, longitude], 4);
+    const worldsAway = Math.round((map.getCenter().lng - longitude) / 360);
+    map.flyTo([latitude, longitude + worldsAway * 360], 4);
 }
 
 export function renderEarthquakePoints(earthquakeCollection, timeOption){
