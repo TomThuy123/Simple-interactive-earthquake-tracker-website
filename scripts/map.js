@@ -112,17 +112,15 @@ function clearEarthquakePoints(){
 }
 
 function clickCircle(circleElement){
-    selectedId = circleElement.dataset.id;
-    document.querySelector('.earthquake-dot-selected')?.classList.remove('earthquake-dot-selected');
-    circleElement.classList.add('earthquake-dot-selected');
+    glowCircle(circleElement.dataset.id);
     renderHeaderInfo(earthquakes, circleElement.dataset.id);
 }
 
-export function cardCircle(earthquakeId){
+export function glowCircle(earthquakeId){
     selectedId = earthquakeId;
-    document.querySelector('.earthquake-dot-selected')?.classList.remove('earthquake-dot-selected');
-    const circleElement = document.querySelector(`.earthquake-dot[data-id="${earthquakeId}"]`);
-    circleElement?.classList.add('earthquake-dot-selected');
+    document.querySelectorAll('.earthquake-dot').forEach((dot) => {
+        dot.classList.toggle('earthquake-dot-selected', dot.dataset.id === earthquakeId);
+    })
 }
 
 export function renderEarthquakePoints(earthquakeCollection, timeOption){

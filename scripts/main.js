@@ -3,7 +3,7 @@ import dayjs from 'https://unpkg.com/dayjs@1.11.10/esm/index.js';
 import relativeTime from 'https://unpkg.com/dayjs@1.11.10/esm/plugin/relativeTime/index.js';
 dayjs.extend(relativeTime);
 import { loadEarthquakes } from "../data/earthquake.js";
-import { renderEarthquakePoints, cardCircle } from "./map.js" 
+import { renderEarthquakePoints, glowCircle } from "./map.js" 
 
 // HTML elements
 const magnitudeHTML = document.querySelector('.header-info-magnitude');
@@ -83,7 +83,7 @@ function assignCardFunctionality(earthquakeCollection){
         const earthquakeId = earthquakeCard.dataset.earthquakeId;
         earthquakeCard.addEventListener('click', (event) => {
             renderHeaderInfo(earthquakeCollection.features, earthquakeId)
-            cardCircle(earthquakeId);
+            glowCircle(earthquakeId);
         })
     })
 }
