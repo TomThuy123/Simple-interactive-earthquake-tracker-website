@@ -22,8 +22,16 @@ const listQuantity = document.querySelector('.earthquake-list-quantity');
 async function renderEarthquakeList(){
     const timeOption = timeControlButton.value;
     const sortOption = sortControlButton.value;
-    //listContainer.innerHTML = '';
-    const earthquakeCollection = await loadEarthquakes(timeOption);
+    listContainer.innerHTML = '<div class="list-message">Loading earthquakes...</div>';
+    
+    let earthquakeCollection;
+    try {
+        earthquakeCollection = await loadEarthquakes(timeOption);
+    } catch (error) {
+        listContainer.innerHTML = '<div class="list-message">Couldn\'t load earthquakes. Please try again.</div>';
+        return;
+    }
+
     let newListContainerHTML = '';
     const orderCard = [];
     // Generate cards
