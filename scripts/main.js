@@ -3,6 +3,7 @@ import dayjs from 'https://unpkg.com/dayjs@1.11.10/esm/index.js';
 import relativeTime from 'https://unpkg.com/dayjs@1.11.10/esm/plugin/relativeTime/index.js';
 dayjs.extend(relativeTime);
 import { loadEarthquakes } from "../data/earthquake.js";
+import { renderEarthquakePoints } from "./map.js" 
 
 // HTML elements
 const magnitudeHTML = document.querySelector('.header-info-magnitude');
@@ -70,6 +71,8 @@ async function renderEarthquakeList(){
     orderCard.forEach((info) => newListContainerHTML += info[2])
     listContainer.innerHTML = newListContainerHTML;
 
+    // Rendering map points
+    renderEarthquakePoints(earthquakeCollection);
     assignCardFunctionality(earthquakeCollection)
 }
 
