@@ -233,6 +233,8 @@
     color: #9A99A3;
     font-size: 15px;
     font-weight: 400;
+    padding: 0 20px;
+    text-align: center;
 }
 
 /* Earthquake card left section*/

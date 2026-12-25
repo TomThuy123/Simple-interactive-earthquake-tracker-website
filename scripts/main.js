@@ -32,6 +32,7 @@ async function renderEarthquakeList(){
         return;
     }
 
+    if(timeOption !== timeControlButton.value || sortOption !== sortControlButton.value) return;
     let newListContainerHTML = '';
     const orderCard = [];
     // Generate cards
@@ -155,8 +156,8 @@ export function renderHeaderInfo(earthquakes, earthquakeId){
 
     document.querySelectorAll('.js-earthquake-card').forEach((card) => {
         card.classList.toggle('earthquake-card-selected', card.dataset.earthquakeId === earthquakeId);
-        document.querySelector('.earthquake-card-selected')?.scrollIntoView({behavior: 'smooth', block: 'center'});
     })
+    document.querySelector('.earthquake-card-selected')?.scrollIntoView({behavior: 'smooth', block: 'center'});
 }
 
 function resetHeader(){
