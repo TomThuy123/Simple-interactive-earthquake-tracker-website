@@ -85,6 +85,11 @@
     align-items: center;
     justify-content: center;
     width: 100%;
+
+}
+
+.header-info-magnitude-selected {
+    text-shadow: 0 0 8px currentColor;
 }
 
 /* Middle Header */

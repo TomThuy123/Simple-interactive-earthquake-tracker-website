@@ -247,6 +247,8 @@
     align-items: center;
     justify-content: center;
     width: 100%;
+
+    text-shadow: 0 0 4px currentColor;
 }
 
 /* Earthquake card middle section*/

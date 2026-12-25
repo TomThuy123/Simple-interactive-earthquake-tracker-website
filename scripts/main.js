@@ -37,7 +37,7 @@ async function renderEarthquakeList(){
         const html = `
             <div class = "earthquake-card | js-earthquake-card" data-earthquake-id = "${earthquakeId}"> 
                 <div class = "earthquake-card-left-section"> 
-                    <div class = "earthquake-card-magnitude"> 
+                    <div class = "earthquake-card-magnitude" data-mag = ${magnitude}> 
                         ${magnitude}
                     </div>
                 </div>
@@ -72,6 +72,23 @@ async function renderEarthquakeList(){
     orderCard.forEach((info) => newListContainerHTML += info[2])
     listContainer.innerHTML = newListContainerHTML;
 
+    // Colorising magnitude
+    document.querySelectorAll('.earthquake-card-magnitude').forEach((element) => {
+        const magnitude = element.dataset.mag;
+        if(magnitude < 4.5){
+            element.style.color = 'rgb(74, 201, 126)';
+        }
+        else if(magnitude >= 4.5 && magnitude < 5){
+            element.style.color = 'rgb(242, 201, 76)';
+        }
+        else if(magnitude >=5 && magnitude < 6){
+            element.style.color = 'rgb(242, 139, 60)';
+        }
+        else{
+            element.style.color = 'rgb(235, 77, 75)';
+        }
+    })
+
     // Rendering map points
     renderEarthquakePoints(earthquakeCollection, timeOption);
     assignCardFunctionality(earthquakeCollection)
@@ -105,6 +122,19 @@ export function renderHeaderInfo(earthquakes, earthquakeId){
     const timeAgo = dayjs(matchingEarthquakeData.properties.time).fromNow();
     const depth = (matchingEarthquakeData.geometry.coordinates[2]).toFixed(1);
     // Updating header info
+    if(magnitude < 4.5){
+        magnitudeHTML.style.color = 'rgb(74, 201, 126)';
+    }
+    else if(magnitude >= 4.5 && magnitude < 5){
+        magnitudeHTML.style.color = 'rgb(242, 201, 76)';
+    }
+    else if(magnitude >=5 && magnitude < 6){
+        magnitudeHTML.style.color = 'rgb(242, 139, 60)';
+    }
+    else{
+        magnitudeHTML.style.color = 'rgb(235, 77, 75)';
+    }
+    magnitudeHTML.classList.add('header-info-magnitude-selected');
     magnitudeHTML.textContent = magnitude;
     placeNameHTML.textContent = placeName;
     timeAgoHTML.textContent = timeAgo;
@@ -118,6 +148,8 @@ export function renderHeaderInfo(earthquakes, earthquakeId){
 
 function resetHeader(){
     renderEarthquakeList();
+    magnitudeHTML.classList.remove('header-info-magnitude-selected');
+    magnitudeHTML.style.color = 'rgb(255, 255, 255)';
     magnitudeHTML.textContent = '-';
     placeNameHTML.textContent = 'Please select an earthquake';
     timeAgoHTML.textContent = '-';
