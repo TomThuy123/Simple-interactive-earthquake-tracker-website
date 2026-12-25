@@ -144,6 +144,11 @@ export function renderHeaderInfo(earthquakes, earthquakeId){
     moreDetailsLink.href = matchingEarthquakeData.properties.url;
     moreDetailsLink.classList.add('header-more-details-active');
     moreDetailsLink.textContent = "More details..."
+
+    document.querySelectorAll('.js-earthquake-card').forEach((card) => {
+        card.classList.toggle('earthquake-card-selected', card.dataset.earthquakeId === earthquakeId);
+        document.querySelector('.earthquake-card-selected')?.scrollIntoView({behavior: 'smooth', block: 'center'});
+    })
 }
 
 function resetHeader(){
